@@ -75,21 +75,37 @@ document.getElementById('file_input').addEventListener('change', function (e) {
 	imgObj.onload = function () {
 
 		// 3. Create the Konva shape once loaded
+		let uaString = navigator.userAgent;
+		let isMobile = true;
+		if (uaString.includes("Macintosh") || uaString.includes("Windows") || uaString.includes("Linux"))
+		{
+			isMobile = false;
+		}
+		console.log("userAgent is: " + navigator.userAgent);
+
 		const originalWidth = imgObj.width;
 		const originalHeight = imgObj.height;
-		if (originalWidth > originalHeight)
+		if (isMobile)
 		{
-			if (originalWidth > 3072)
+			console.log("Device is mobile.");
+			if (originalWidth > originalHeight)
 			{
-				scaleFactor = 3072 / originalWidth;
+				if (originalWidth > 3072)
+				{
+					scaleFactor = 3072 / originalWidth;
+				}
+			}
+			else
+			{
+				if (originalHeight > 3072)
+				{
+					scaleFactor = 3072 / originalHeight;
+				}
 			}
 		}
 		else
 		{
-			if (originalHeight > 3072)
-			{
-				scaleFactor = 3072 / originalHeight;
-			}
+			console.log("Device is not mobile.");
 		}
 
 		userUploadedImage.image(imgObj);
@@ -159,12 +175,24 @@ document.getElementById('file_input').addEventListener('change', function (e) {
 			nameTextInput.id = 'nameTextInput';
 			nameTextInput.placeholder = "File Name";
 
+			const resetSlidersButton = document.createElement('button');
+			resetSlidersButton.classList.add("btn", "btn-secondary", "btn-sm", "ms-3");
+			resetSlidersButton.innerText = "Reset";
+			resetSlidersButton.addEventListener('click', () => 
+			{
+				sliderB.value = 1.0;
+				userUploadedImage.brightness(1.0);
+				slider.value = 0;
+				userUploadedImage.contrast(0);
+			});
+
 			const imageLoadDiv = document.getElementById("navbarColor01");
 			imageLoadDiv.appendChild(nameTextInput);
 			imageLoadDiv.appendChild(sliderBLabel);
 			imageLoadDiv.appendChild(sliderB);
 			imageLoadDiv.appendChild(sliderLabel);
 			imageLoadDiv.appendChild(slider);
+			imageLoadDiv.appendChild(resetSlidersButton);
 
 			bgImageLoaded = true;
 			if (saveFileLoaded)
