@@ -29,14 +29,11 @@
                 <ul class="dropdown-menu">
                   <li><a class="dropdown-item" id="save_file_item" href="#">Save Trace</a></li>
                   <li><a class="dropdown-item" id="export_csv_item" href="#">Export .csv</a></li>
+                  <li><a class="dropdown-item" id="export_csv_batch_item" href="#">Batch Export .csv</a></li>
                   <li><a class="dropdown-item" id="export_worldfile_item" href="#">Export Worldfile</a></li>
                 </ul>
               </li>
             </ul>
-            <!-- <form class="d-flex" role="search">
-              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-              <button class="btn btn-outline-success" type="submit">Search</button>
-            </form> -->
           </div>
         </div>
     </nav>
@@ -95,12 +92,14 @@
         <input type="text" class="m-1" id="groupidinput" placeholder="Group ID" hidden>
         <button type="button" class="btn btn-success m-1" id="submitgroupid" hidden>Submit Glyph</button>
     </div>
-
-    <!-- <button id="newrow">Create New Row</button> -->
    
     <div class="save_load_container d-none">
         <div class="save_load_child p-2" id="file_load">
             <input type="file" id="jsonFileInput" name="jsonFileInput" accept=".geojson, .json, text/plain" />
+        </div>
+
+        <div class="save_load_child p-2" id="file_load_multiple">
+            <input type="file" id="jsonFileBatchInput" multiple name="jsonFileBatchInput" accept=".geojson, .json, text/plain" />
         </div>
         
         <div class="save_load_child p-2" id="save_file">

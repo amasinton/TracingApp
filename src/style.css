@@ -1,3 +1,7 @@
+body {
+  overscroll-behavior-x: none;
+}
+
 .navbar {
   height: 40px;
 }

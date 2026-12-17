@@ -4,7 +4,7 @@ import { Modal } from 'bootstrap';
 import Konva from 'konva';
 import {TabulatorFull as Tabulator} from 'tabulator-tables';
 import "tabulator-tables/dist/css/tabulator_bootstrap5.min.css";
-import { loadSavedJSON, checkTableForGroupID, saveLoadReportLayerChildren, exportCSV, prepWorldFile, writeWorldFile } from './saveload.js';
+import { loadSavedJSON, checkTableForGroupID, saveLoadReportLayerChildren, exportCSV, prepWorldFile, writeWorldFile, exportCSVBatch } from './saveload.js';
 
 
 const konvaDiv = document.querySelector('#konvatest');
@@ -1247,13 +1247,27 @@ document.getElementById("export_worldfile_item").addEventListener('click', funct
 });
 
 
+// ** Batch upload traces for batch export to csv
+document.getElementById("export_csv_batch_item").addEventListener('click', function (e) {
+	e.preventDefault();
+	document.getElementById("jsonFileBatchInput").click();
+});
+const fileBatchInput = document.getElementById('jsonFileBatchInput');
+
+fileBatchInput.addEventListener('change', (event) => {
+	const fileList = event.target.files;
+	const filesArray = Array.from(fileList);
+	console.log("Number of files in batch: " + event.target.files.length.toString());
+	exportCSVBatch(filesArray, table);
+});
+
+
 // ** Save prep
 document.getElementById("save_file_item").addEventListener('click', function (e) {
 	e.preventDefault();
 	saveCheckFileName();
 	// saveLoadReportLayerChildren(layer, table);
 });
-
 
 // ** Load
 let saveFileLoaded = false;

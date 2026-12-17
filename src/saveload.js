@@ -141,6 +141,31 @@ export function exportCSV (sentTable)
   sentTable.download("csv", completeName);
 }
 
+export async function exportCSVBatch (sentFiles, sentTable)
+{
+  console.log("exportCSVBatch called.");
+  console.log("Number of files in batch: " + sentFiles.length.toString());
+  for (const file of sentFiles)
+  {
+    const fileText = await file.text();
+    console.log("Trying to parse file");
+    try {
+      const parsedObject = JSON.parse(fileText); // Parse JSON text
+      
+      const groupArray = parsedObject.features;
+      for (const group of groupArray)
+      {
+        const groupTableInfo = group.properties;
+        sentTable.addData(groupTableInfo);
+      }
+    } 
+    catch (error) {
+      console.error('Invalid JSON file format:', error);
+    }
+  }
+  sentTable.download("csv", "TestBatch");
+}
+
 let xImgCoord = 0.0;
 let yImgCoord = 0.0;
 export function prepWorldFile (sentImage)
